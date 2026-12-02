@@ -1,0 +1,236 @@
+<meta charset="utf-8">
+<title>Phonogram Cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1F3EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Phonograms">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:'LMR';src:url(fonts/lmroman10-regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'LMR';src:url(fonts/lmroman10-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'LMD';src:url(fonts/lmroman17-regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Charter';src:url(fonts/charter-regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Charter';src:url(fonts/charter-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+/* Layout: one big paper card in the middle of the screen, like a Logic of English flash card; deck + mode pickers above, two answer buttons below. */
+:root{
+  --bg:#F1F3EF; --card:#FFFFFF; --ink:#2A2F2B; --muted:#6A716B; --line:#D9DED7; --soft:#E7EBE5;
+  --k:#9C7A12; --k-soft:#F6EBC8; --done:#3F7A52; --done-soft:#E3F0E6; --again:#A8662F; --again-soft:#F6E4D3;
+  --disp:'LMD','LMR',Georgia,serif; --phon:'LMR',Georgia,'Times New Roman',serif; --body:'Charter',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171A18; --card:#212522; --ink:#ECEFEA; --muted:#A3AAA4; --line:#363C37; --soft:#2A2F2B;
+  --k:#E2C25A; --k-soft:#3A3218; --done:#7CC294; --done-soft:#21362A; --again:#E0A06A; --again-soft:#3A2A1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171A18; --card:#212522; --ink:#ECEFEA; --muted:#A3AAA4; --line:#363C37; --soft:#2A2F2B;
+  --k:#E2C25A; --k-soft:#3A3218; --done:#7CC294; --done-soft:#21362A; --again:#E0A06A; --again-soft:#3A2A1C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(30px,7vw,42px);line-height:1;margin:0;text-wrap:balance}
+h1 i{display:block;font-family:var(--phon)}
+.who{border:2px solid var(--k);color:var(--k);border-radius:14px;padding:6px 14px;text-align:center}
+.who b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1}
+.who span{font-size:12px;color:var(--muted)}
+.lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pick{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--k);background:var(--k);color:var(--card);font-weight:700}
+.chip small{font-size:12px;opacity:.85}
+.stage{display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pips{display:flex;gap:4px;flex-wrap:wrap;max-width:70%}
+.pips i{width:10px;height:10px;border-radius:50%;background:var(--soft);border:1px solid var(--line)}
+.pips i.ok{background:var(--done);border-color:var(--done)}
+.pips i.ag{background:var(--again);border-color:var(--again)}
+.pips i.now{border:2px solid var(--k)}
+.card{appearance:none;width:100%;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;
+  min-height:330px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
+  box-shadow:0 1px 0 var(--line),0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent);position:relative}
+.card:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--k) 60%,transparent);outline-offset:3px}
+.tag{position:absolute;top:14px;left:16px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--k);background:var(--k-soft);border-radius:10px;padding:2px 8px}
+.big{font-family:var(--phon);font-size:clamp(96px,30vw,150px);line-height:1;letter-spacing:.02em}
+.snds{font-family:var(--phon);font-size:clamp(30px,8vw,44px);line-height:1.1;overflow-wrap:anywhere}
+.cue{font-family:var(--phon);font-style:italic;font-size:19px;color:var(--muted);max-width:30ch}
+.ask{font-size:15px;color:var(--muted)}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-family:var(--phon);font-size:24px}
+.words u{text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:4px}
+.n{font-size:13px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:17px;border-radius:16px;padding:12px 14px;min-height:56px;cursor:pointer}
+.btn.ok{border-color:var(--done);color:var(--done);background:var(--done-soft)}
+.btn.ag{border-color:var(--again);color:var(--again);background:var(--again-soft)}
+.btn.solid{background:var(--k);border-color:var(--k);color:var(--card)}
+.btn[disabled]{opacity:.45;cursor:default}
+.hint{font-size:14px;color:var(--muted);text-align:center}
+.done{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.done h2{font-family:var(--disp);font-weight:400;font-size:30px;margin:0}
+.again-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.again-list span{font-family:var(--phon);font-size:28px;border:2px solid var(--again);color:var(--again);border-radius:12px;padding:2px 12px;background:var(--again-soft)}
+.mom{border-top:1px dashed var(--line);padding-top:12px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.mom b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .18s ease}.card:active{transform:scale(.99)}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>Phonogram <i>Cards</i></h1>
+    <div class="who"><b>A.</b><span id="lesson">Foundations B</span></div>
+  </div>
+
+  <div class="pick">
+    <div class="lab">Which cards</div>
+    <div class="chips" id="decks"></div>
+  </div>
+  <div class="pick">
+    <div class="lab">How to play</div>
+    <div class="chips" id="modes"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="mom">
+    <div id="momnote"><b>For Mom:</b> the review cards are the 15 phonograms from Lessons 41 to 65 (Lesson 73 calls for 15 cards to practice). New phonograms join the deck as she reaches their lesson. Sounds and example words are from the Foundations B phonogram chart.</div>
+    <div><b>Say the sounds:</b> she reads the card and says every sound in order, then taps to check. <b>Write it:</b> she hears the sounds, writes the phonogram on her whiteboard, then taps to check.</div>
+  </div>
+</div>
+
+<script>
+// Sounds, order and example words from the Foundations B phonogram chart (TM pp. XV-XVI = PDF pp. 16-17; same as phonograms.pdf pp. 1-2).
+// Cues are the names the lessons use. Foundations B teaches 21 multi-letter phonograms (TM "Terms", PDF p. 9); all 21 are here.
+// Trailing comment on each card: the lesson that introduces it and the TM page (printed page / PDF page) where it is taught.
+const CARDS = [
+  {p:'sh',  s:'/sh/', w:['<u>sh</u>e'], cue:''},                                  // L41, TM p.11 / PDF 36
+  {p:'th',  s:'/th-TH/', w:['<u>th</u>in','<u>th</u>is'], cue:''},                 // L42, TM p.15 / PDF 40
+  {p:'ck',  s:'/k/', w:['ba<u>ck</u>'], cue:'two-letter /k/'},                      // L46, TM p.48 / PDF 73
+  {p:'igh', s:'/ī/', w:['n<u>igh</u>t'], cue:'three-letter /ī/'},                   // L48, TM p.59 / PDF 84
+  {p:'ch',  s:'/ch-k-sh/', w:['<u>ch</u>ild','s<u>ch</u>ool','<u>ch</u>ef'], cue:''}, // L49, TM p.66 / PDF 91
+  {p:'ee',  s:'/ē/', w:['tr<u>ee</u>'], cue:'double /ē/ always says /ē/'},          // L50, TM p.69 / PDF 94; cue as worded in Assessment C, TM p.109 / PDF 134
+  {p:'er',  s:'/er/', w:['h<u>er</u>'], cue:'the /er/ of her'},                     // L51, TM p.79 / PDF 104; cue TM p.109 / PDF 134
+  {p:'wh',  s:'/wh/', w:['<u>wh</u>isper'], cue:''},                               // L52, TM p.84 / PDF 109
+  {p:'oy',  s:'/oi/', w:['b<u>oy</u>'], cue:'/oi/ that we may use at the end of English words'},     // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
+  {p:'oi',  s:'/oi/', w:['b<u>oi</u>l'], cue:'/oi/ that we may not use at the end of English words'}, // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
+  {p:'ai',  s:'/ā/', w:['l<u>ai</u>d'], cue:'two-letter /ā/ that we may not use at the end of English words'}, // L54, TM p.97 / PDF 122
+  {p:'ay',  s:'/ā/', w:['pl<u>ay</u>'], cue:'two-letter /ā/ that we may use at the end of English words'},     // L54, TM p.97 / PDF 122
+  {p:'ng',  s:'/ng/', w:['si<u>ng</u>'], cue:''},                                  // L60, TM p.134 / PDF 159
+  {p:'ar',  s:'/är/', w:['c<u>ar</u>'], cue:''},                                   // L64, TM p.158 / PDF 183
+  {p:'or',  s:'/or/', w:['l<u>or</u>d'], cue:''},                                  // L65, TM p.162 / PDF 187
+  {p:'tch', s:'/ch/', w:['bu<u>tch</u>er'], cue:'three-letter /ch/', l:71},         // L71, TM p.201 / PDF 226
+  {p:'ow',  s:'/ow-ō/', w:['pl<u>ow</u>','sn<u>ow</u>'], cue:'', l:72},              // L72, TM p.206 / PDF 231
+  {p:'ou',  s:'/ow-ō-ö-ŭ-ü/', w:['h<u>ou</u>se','s<u>ou</u>l','gr<u>ou</u>p','c<u>ou</u>ntry','c<u>ou</u>ld'], cue:'', l:73}, // L73, TM p.211 / PDF 236
+  {p:'ough',s:'/ŏ-ō-ö-ow-ŭf-ŏf/', w:['th<u>ough</u>t','th<u>ough</u>','thr<u>ough</u>','b<u>ough</u>','r<u>ough</u>','tr<u>ough</u>'], cue:'', l:74}, // L74, TM p.216 / PDF 241
+  {p:'ea',  s:'/ē-ĕ-ā/', w:['<u>ea</u>t','br<u>ea</u>d','st<u>ea</u>k'], cue:'', l:79}, // L79, TM p.244 / PDF 269
+  {p:'oa',  s:'/ō/', w:['c<u>oa</u>t'], cue:'two-letter /ō/ that we may not use at the end of English words', l:80}, // L80, TM p.248 / PDF 273
+];
+// Which lesson she's on: a link ending in #lN sets it; without that, this default.
+// 80 = the last lesson in Foundations B.
+// To add a phonogram from a later book: add a card with its lesson number (l), then bump DEFAULT_LESSON if needed.
+const DEFAULT_LESSON = 80;
+const L = (() => { const m = /^#l(\d+)$/.exec(location.hash || ''); return m ? +m[1] : DEFAULT_LESSON; })();
+const lesson = c => c.l || 0;
+const learned = CARDS.filter(c => lesson(c) <= L);
+const NEW = learned.filter(c => lesson(c) >= L - 1).map(c => c.p);
+const upcoming = CARDS.filter(c => lesson(c) > L);
+const NEXT = upcoming.length ? upcoming.filter(c => lesson(c) === Math.min(...upcoming.map(lesson))).map(c => c.p) : [];
+CARDS.forEach(c => { if (NEW.includes(c.p)) c.tag = 'New · Lesson ' + c.l; else if (NEXT.includes(c.p)) c.tag = 'Next · Lesson ' + c.l; });
+const DECKS = [
+  {id:'all',    name:'All', pick:c => lesson(c) <= L},
+  {id:'review', name:'Review', pick:c => lesson(c) <= L && !NEW.includes(c.p)},
+  ...(NEW.length ? [{id:'new', name:'New: ' + NEW.join(', '), pick:c => NEW.includes(c.p)}] : []),
+  ...(NEXT.length ? [{id:'next', name:'Next: ' + NEXT.join(', '), pick:c => NEXT.includes(c.p)}] : []),
+  {id:'again',  name:'Practice pile', pick:c => pile.includes(c.p)},
+];
+const MODES = [{id:'say', name:'Say the sounds'}, {id:'write', name:'Write it'}];
+const count = s => s.replace(/[\/]/g,'').split('-').length;
+
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('pc:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('pc:' + k, JSON.stringify(v)); } catch(e){} }
+};
+let deck = store.get('deck', 'all'); if (!DECKS.some(d => d.id === deck)) deck = 'all'; let mode = store.get('mode', 'say'), pile = store.get('pile', []);
+let order = [], at = 0, flipped = false, marks = {};
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(){
+  const d = DECKS.find(x => x.id === deck) || DECKS[0];
+  order = shuffle(CARDS.filter(d.pick)); at = 0; flipped = false; marks = {};
+  draw();
+}
+function chips(){
+  document.getElementById('decks').innerHTML = DECKS.map(d => {
+    const n = CARDS.filter(d.pick).length;
+    return `<button class="chip" id="deck-${d.id}" data-deck="${d.id}" aria-pressed="${d.id === deck}">${d.name} <small>· ${n}</small></button>`;
+  }).join('');
+  document.getElementById('modes').innerHTML = MODES.map(m => `<button class="chip" id="mode-${m.id}" data-mode="${m.id}" aria-pressed="${m.id === mode}">${m.name}</button>`).join('');
+}
+function face(c){
+  const tag = c.tag ? `<span class="tag">${c.tag}</span>` : '';
+  const words = `<div class="words">${c.w.map(x => `<span>${x}</span>`).join('')}</div>`;
+  const cue = c.cue ? `<div class="cue">${c.cue}</div>` : '';
+  const n = count(c.s);
+  if (mode === 'say'){
+    return flipped
+      ? `${tag}<div class="snds">${c.s}</div><div class="n">${n} sound${n > 1 ? 's' : ''}</div>${cue}${words}`
+      : `${tag}<div class="big">${c.p}</div><div class="ask">Say ${n > 1 ? 'all its sounds, in order' : 'its sound'}. Tap to check.</div>`;
+  }
+  return flipped
+    ? `${tag}<div class="big">${c.p}</div>${words}`
+    : `${tag}<div class="snds">${c.s}</div>${cue}<div class="ask">Write this phonogram on your whiteboard. Tap to check.</div>`;
+}
+function draw(){
+  chips();
+  const el = document.getElementById('stage');
+  if (!order.length){
+    el.innerHTML = `<div class="done"><h2>Nothing in the pile</h2><div class="hint">Cards you mark “Practice again” land in your practice pile. Pick another set of cards to play.</div></div>`;
+    return;
+  }
+  const pips = `<div class="pips" aria-hidden="true">${order.map((c, i) => `<i class="${marks[c.p] === 'ok' ? 'ok' : marks[c.p] === 'ag' ? 'ag' : ''}${i === at ? ' now' : ''}"></i>`).join('')}</div>`;
+  if (at >= order.length){
+    const ag = order.filter(c => marks[c.p] === 'ag'), ok = order.length - ag.length;
+    el.innerHTML = `${pips}<div class="done"><h2>${ag.length ? 'Nice work!' : 'You knew every one!'}</h2>
+      <div>You knew <b>${ok} of ${order.length}</b>.</div>
+      ${ag.length ? `<div class="lab">Practice these again</div><div class="again-list">${ag.map(c => `<span>${c.p}</span>`).join('')}</div>` : ''}
+      <div class="row" style="width:100%">
+        ${ag.length ? `<button class="btn ag" id="redo">Play these again</button>` : ''}
+        <button class="btn solid" id="restart"${ag.length ? '' : ' style="grid-column:1/-1"'}>Shuffle and play again</button>
+      </div></div>`;
+    return;
+  }
+  const c = order[at];
+  el.innerHTML = `<div class="meta">${pips}<span>${at + 1} of ${order.length}</span></div>
+    <button class="card" id="card" aria-live="polite" aria-label="${flipped ? 'Card answer' : 'Card. Tap to check your answer.'}">${face(c)}</button>
+    <div class="row">
+      <button class="btn ag" id="ag" ${flipped ? '' : 'disabled'}>Practice again</button>
+      <button class="btn ok" id="ok" ${flipped ? '' : 'disabled'}>I knew it</button>
+    </div>
+    <div class="hint">${flipped ? '“Practice again” puts this card in your practice pile.' : 'Tap the card to turn it over.'}</div>`;
+}
+function mark(m){
+  const c = order[at]; marks[c.p] = m;
+  if (m === 'ag' && !pile.includes(c.p)) pile.push(c.p);
+  if (m === 'ok' && deck === 'again') pile = pile.filter(x => x !== c.p);
+  store.set('pile', pile); at++; flipped = false; draw();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.deck){ deck = t.dataset.deck; store.set('deck', deck); start(); return; }
+  if (t.dataset.mode){ mode = t.dataset.mode; store.set('mode', mode); flipped = false; draw(); return; }
+  if (t.id === 'card'){ flipped = !flipped; draw(); document.getElementById('card')?.focus(); return; }
+  if (t.id === 'ok') return mark('ok');
+  if (t.id === 'ag') return mark('ag');
+  if (t.id === 'restart') return start();
+  if (t.id === 'redo'){ const ag = order.filter(c => marks[c.p] === 'ag'); order = shuffle(ag); at = 0; flipped = false; marks = {}; draw(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === ' ' && document.getElementById('card')){ e.preventDefault(); flipped = !flipped; draw(); }
+});
+document.getElementById('lesson').textContent = 'Foundations B · Lesson ' + L;
+start();
+</script>
