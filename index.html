@@ -34,15 +34,23 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17p
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-family:var(--disp);font-weight:400;font-size:clamp(30px,7vw,42px);line-height:1;margin:0;text-wrap:balance}
 h1 i{display:block;font-family:var(--phon)}
-.who{border:2px solid var(--k);color:var(--k);border-radius:14px;padding:6px 14px;text-align:center}
-.who b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1}
-.who span{font-size:12px;color:var(--muted)}
+.who{border:2px solid var(--k);color:var(--k);border-radius:14px;padding:6px 10px 8px;text-align:center;min-width:96px}
+.who .lab{color:var(--k);opacity:.85;margin-bottom:2px}
+.who b, .who-sel{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1;color:var(--k)}
 .lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .pick{display:flex;flex-direction:column;gap:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed="true"]{border-color:var(--k);background:var(--k);color:var(--card);font-weight:700}
 .chip small{font-size:12px;opacity:.85}
+.selects{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.selects .pick{flex:1;min-width:160px}
+.sel{appearance:none;-webkit-appearance:none;width:100%;border:2px solid var(--line);background-color:var(--card);color:var(--ink);font:inherit;font-size:16px;border-radius:16px;padding:8px 36px 8px 14px;min-height:44px;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%236A716B' d='M1.2 1.2l4.8 4.8 4.8-4.8' stroke='%236A716B' stroke-width='1.2' fill='none'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+.sel:focus{border-color:var(--k);outline:none}
+.who-sel{width:auto;min-width:72px;margin:0 auto;border:0;background-color:transparent;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1.2 1.2l4.8 4.8 4.8-4.8' stroke='%239C7A12' stroke-width='1.2' fill='none'/></svg>");
+  padding:4px 28px 2px 8px;min-height:44px;font-family:var(--disp);font-size:24px;color:var(--k);text-align:center;text-align-last:center}
 .stage{display:flex;flex-direction:column;gap:12px}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pips{display:flex;gap:4px;flex-wrap:wrap;max-width:70%}
@@ -53,7 +61,7 @@ h1 i{display:block;font-family:var(--phon)}
 .card{appearance:none;width:100%;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;
   min-height:330px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
   box-shadow:0 1px 0 var(--line),0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent);position:relative}
-.card:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--k) 60%,transparent);outline-offset:3px}
+.card:focus-visible,.chip:focus-visible,.btn:focus-visible,.sel:focus-visible{outline:3px solid color-mix(in srgb,var(--k) 60%,transparent);outline-offset:3px}
 .tag{position:absolute;top:14px;left:16px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--k);background:var(--k-soft);border-radius:10px;padding:2px 8px}
 .big{font-family:var(--phon);font-size:clamp(96px,30vw,150px);line-height:1;letter-spacing:.02em}
 .snds{font-family:var(--phon);font-size:clamp(30px,8vw,44px);line-height:1.1;overflow-wrap:anywhere}
@@ -81,7 +89,27 @@ h1 i{display:block;font-family:var(--phon)}
 <div class="wrap">
   <div class="top">
     <h1>Phonogram <i>Cards</i></h1>
-    <div class="who"><b>A.</b><span id="lesson">Foundations B</span></div>
+    <div class="who">
+      <label class="lab" for="who">Who</label>
+      <select id="who" class="sel who-sel" aria-label="Initials">
+        <option value="A">A.</option>
+        <option value="B">B.</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="selects">
+    <div class="pick">
+      <label class="lab" for="level">Foundations</label>
+      <select id="level" class="sel" aria-label="Foundations level">
+        <option value="A">Foundations A</option>
+        <option value="B">Foundations B</option>
+      </select>
+    </div>
+    <div class="pick">
+      <label class="lab" for="lessonSel">Lesson</label>
+      <select id="lessonSel" class="sel" aria-label="Current lesson"></select>
+    </div>
   </div>
 
   <div class="pick">
@@ -96,31 +124,61 @@ h1 i{display:block;font-family:var(--phon)}
   <div class="stage" id="stage"></div>
 
   <div class="mom">
-    <div id="momnote"><b>For Mom:</b> the review cards are the 15 phonograms from Lessons 41 to 65 (Lesson 73 calls for 15 cards to practice). New phonograms join the deck as she reaches their lesson. Sounds and example words are from the Foundations B phonogram chart.</div>
-    <div><b>Say the sounds:</b> she reads the card and says every sound in order, then taps to check. <b>Write it:</b> she hears the sounds, writes the phonogram on her whiteboard, then taps to check.</div>
+    <div id="momnote"></div>
+    <div><b>Say the sounds:</b> read the card and say every sound in order, then tap to check. <b>Write it:</b> hear the sounds, write the phonogram on a whiteboard, then tap to check.</div>
   </div>
 </div>
 
 <script>
-// Sounds, order and example words from the Foundations B phonogram chart (TM pp. XV-XVI = PDF pp. 16-17; same as phonograms.pdf pp. 1-2).
+// Foundations A: sounds, order and example words from the Level A Teacher's Manual phonogram chart (printed p. XIV / PDF p. 15).
+// Each sound string was checked against the lesson that introduces the phonogram ("This says …").
+// Trailing comment: the lesson that introduces it and the TM page (printed page / PDF page).
+const CARDS_A = [
+  {p:'a',  s:'/ă-ā-ä/', w:['m<u>a</u>t','t<u>a</u>ble','f<u>a</u>ther'], cue:'', l:5},   // L5, TM p.21 / PDF 46
+  {p:'d',  s:'/d/', w:['<u>d</u>ad'], cue:'', l:6},                                     // L6, TM p.31 / PDF 56
+  {p:'g',  s:'/g-j/', w:['bi<u>g</u>','<u>g</u>ym'], cue:'', l:8},                       // L8, TM p.40 / PDF 65
+  {p:'c',  s:'/k-s/', w:['<u>c</u>at','<u>c</u>ent'], cue:'', l:9},                      // L9, TM p.45 / PDF 70
+  {p:'o',  s:'/ŏ-ō-ö/', w:['<u>o</u>n','g<u>o</u>','d<u>o</u>'], cue:'', l:10},         // L10, TM p.50 / PDF 75
+  {p:'qu', s:'/kw/', w:['<u>qu</u>een'], cue:'', l:12},                                 // L12, TM p.62 / PDF 87
+  {p:'s',  s:'/s-z/', w:['<u>s</u>ent','a<u>s</u>'], cue:'', l:14},                     // L14, TM p.69 / PDF 94
+  {p:'t',  s:'/t/', w:['<u>t</u>ip'], cue:'', l:16},                                    // L16, TM p.82 / PDF 107
+  {p:'i',  s:'/ĭ-ī-ē-y/', w:['<u>i</u>t','<u>i</u>vy','stad<u>i</u>um','on<u>i</u>on'], cue:'', l:17}, // L17, TM p.87 / PDF 112
+  {p:'p',  s:'/p/', w:['<u>p</u>an'], cue:'', l:19},                                    // L19, TM p.94 / PDF 119
+  {p:'u',  s:'/ŭ-ū-ö-ü/', w:['<u>u</u>p','p<u>u</u>pil','fl<u>u</u>te','p<u>u</u>t'], cue:'', l:20}, // L20, TM p.98 / PDF 123
+  {p:'j',  s:'/j/', w:['<u>j</u>ob'], cue:'', l:21},                                    // L21, TM p.106 / PDF 131
+  {p:'w',  s:'/w/', w:['<u>w</u>all'], cue:'', l:22},                                   // L22, TM p.114 / PDF 139
+  {p:'r',  s:'/r/', w:['<u>r</u>an'], cue:'', l:25},                                    // L25, TM p.130 / PDF 155
+  {p:'n',  s:'/n/', w:['<u>n</u>ut'], cue:'', l:26},                                    // L26, TM p.140 / PDF 165
+  {p:'m',  s:'/m/', w:['<u>m</u>e'], cue:'', l:27},                                     // L27, TM p.147 / PDF 172
+  {p:'e',  s:'/ĕ-ē/', w:['t<u>e</u>nt','b<u>e</u>'], cue:'', l:29},                     // L29, TM p.156 / PDF 181
+  {p:'l',  s:'/l/', w:['<u>l</u>ap'], cue:'', l:30},                                    // L30, TM p.160 / PDF 185
+  {p:'b',  s:'/b/', w:['<u>b</u>at'], cue:'', l:31},                                    // L31, TM p.169 / PDF 194
+  {p:'h',  s:'/h/', w:['<u>h</u>at'], cue:'', l:32},                                    // L32, TM p.174 / PDF 199
+  {p:'k',  s:'/k/', w:['<u>k</u>it'], cue:'', l:33},                                    // L33, TM p.179 / PDF 204
+  {p:'f',  s:'/f/', w:['<u>f</u>oot'], cue:'', l:34},                                   // L34, TM p.185 / PDF 210
+  {p:'v',  s:'/v/', w:['<u>v</u>an'], cue:'', l:35},                                    // L35, TM p.190 / PDF 215
+  {p:'x',  s:'/ks-z/', w:['fo<u>x</u>','<u>x</u>ylophone'], cue:'', l:36},              // L36, TM p.199 / PDF 224
+  {p:'y',  s:'/y-ĭ-ī-ē/', w:['<u>y</u>ard','g<u>y</u>m','b<u>y</u>','bab<u>y</u>'], cue:'', l:37}, // L37, TM p.203 / PDF 228
+  {p:'z',  s:'/z/', w:['<u>z</u>ip'], cue:'', l:38},                                    // L38, TM p.208 / PDF 233
+];
+// Foundations B: sounds, order and example words from the Foundations B phonogram chart (TM pp. XV-XVI = PDF pp. 16-17; same as phonograms.pdf pp. 1-2).
 // Cues are the names the lessons use. Foundations B teaches 21 multi-letter phonograms (TM "Terms", PDF p. 9); all 21 are here.
-// Trailing comment on each card: the lesson that introduces it and the TM page (printed page / PDF page) where it is taught.
-const CARDS = [
-  {p:'sh',  s:'/sh/', w:['<u>sh</u>e'], cue:''},                                  // L41, TM p.11 / PDF 36
-  {p:'th',  s:'/th-TH/', w:['<u>th</u>in','<u>th</u>is'], cue:''},                 // L42, TM p.15 / PDF 40
-  {p:'ck',  s:'/k/', w:['ba<u>ck</u>'], cue:'two-letter /k/'},                      // L46, TM p.48 / PDF 73
-  {p:'igh', s:'/ī/', w:['n<u>igh</u>t'], cue:'three-letter /ī/'},                   // L48, TM p.59 / PDF 84
-  {p:'ch',  s:'/ch-k-sh/', w:['<u>ch</u>ild','s<u>ch</u>ool','<u>ch</u>ef'], cue:''}, // L49, TM p.66 / PDF 91
-  {p:'ee',  s:'/ē/', w:['tr<u>ee</u>'], cue:'double /ē/ always says /ē/'},          // L50, TM p.69 / PDF 94; cue as worded in Assessment C, TM p.109 / PDF 134
-  {p:'er',  s:'/er/', w:['h<u>er</u>'], cue:'the /er/ of her'},                     // L51, TM p.79 / PDF 104; cue TM p.109 / PDF 134
-  {p:'wh',  s:'/wh/', w:['<u>wh</u>isper'], cue:''},                               // L52, TM p.84 / PDF 109
-  {p:'oy',  s:'/oi/', w:['b<u>oy</u>'], cue:'/oi/ that we may use at the end of English words'},     // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
-  {p:'oi',  s:'/oi/', w:['b<u>oi</u>l'], cue:'/oi/ that we may not use at the end of English words'}, // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
-  {p:'ai',  s:'/ā/', w:['l<u>ai</u>d'], cue:'two-letter /ā/ that we may not use at the end of English words'}, // L54, TM p.97 / PDF 122
-  {p:'ay',  s:'/ā/', w:['pl<u>ay</u>'], cue:'two-letter /ā/ that we may use at the end of English words'},     // L54, TM p.97 / PDF 122
-  {p:'ng',  s:'/ng/', w:['si<u>ng</u>'], cue:''},                                  // L60, TM p.134 / PDF 159
-  {p:'ar',  s:'/är/', w:['c<u>ar</u>'], cue:''},                                   // L64, TM p.158 / PDF 183
-  {p:'or',  s:'/or/', w:['l<u>or</u>d'], cue:''},                                  // L65, TM p.162 / PDF 187
+const CARDS_B = [
+  {p:'sh',  s:'/sh/', w:['<u>sh</u>e'], cue:'', l:41},                                  // L41, TM p.11 / PDF 36
+  {p:'th',  s:'/th-TH/', w:['<u>th</u>in','<u>th</u>is'], cue:'', l:42},                 // L42, TM p.15 / PDF 40
+  {p:'ck',  s:'/k/', w:['ba<u>ck</u>'], cue:'two-letter /k/', l:46},                      // L46, TM p.48 / PDF 73
+  {p:'igh', s:'/ī/', w:['n<u>igh</u>t'], cue:'three-letter /ī/', l:48},                   // L48, TM p.59 / PDF 84
+  {p:'ch',  s:'/ch-k-sh/', w:['<u>ch</u>ild','s<u>ch</u>ool','<u>ch</u>ef'], cue:'', l:49}, // L49, TM p.66 / PDF 91
+  {p:'ee',  s:'/ē/', w:['tr<u>ee</u>'], cue:'double /ē/ always says /ē/', l:50},          // L50, TM p.69 / PDF 94; cue as worded in Assessment C, TM p.109 / PDF 134
+  {p:'er',  s:'/er/', w:['h<u>er</u>'], cue:'the /er/ of her', l:51},                     // L51, TM p.79 / PDF 104; cue TM p.109 / PDF 134
+  {p:'wh',  s:'/wh/', w:['<u>wh</u>isper'], cue:'', l:52},                               // L52, TM p.84 / PDF 109
+  {p:'oy',  s:'/oi/', w:['b<u>oy</u>'], cue:'/oi/ that we may use at the end of English words', l:53},     // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
+  {p:'oi',  s:'/oi/', w:['b<u>oi</u>l'], cue:'/oi/ that we may not use at the end of English words', l:53}, // L53, TM p.90 / PDF 115; cue TM p.93 / PDF 118
+  {p:'ai',  s:'/ā/', w:['l<u>ai</u>d'], cue:'two-letter /ā/ that we may not use at the end of English words', l:54}, // L54, TM p.97 / PDF 122
+  {p:'ay',  s:'/ā/', w:['pl<u>ay</u>'], cue:'two-letter /ā/ that we may use at the end of English words', l:54},     // L54, TM p.97 / PDF 122
+  {p:'ng',  s:'/ng/', w:['si<u>ng</u>'], cue:'', l:60},                                  // L60, TM p.134 / PDF 159
+  {p:'ar',  s:'/är/', w:['c<u>ar</u>'], cue:'', l:64},                                   // L64, TM p.158 / PDF 183
+  {p:'or',  s:'/or/', w:['l<u>or</u>d'], cue:'', l:65},                                  // L65, TM p.162 / PDF 187
   {p:'tch', s:'/ch/', w:['bu<u>tch</u>er'], cue:'three-letter /ch/', l:71},         // L71, TM p.201 / PDF 226
   {p:'ow',  s:'/ow-ō/', w:['pl<u>ow</u>','sn<u>ow</u>'], cue:'', l:72},              // L72, TM p.206 / PDF 231
   {p:'ou',  s:'/ow-ō-ö-ŭ-ü/', w:['h<u>ou</u>se','s<u>ou</u>l','gr<u>ou</u>p','c<u>ou</u>ntry','c<u>ou</u>ld'], cue:'', l:73}, // L73, TM p.211 / PDF 236
@@ -128,33 +186,118 @@ const CARDS = [
   {p:'ea',  s:'/ē-ĕ-ā/', w:['<u>ea</u>t','br<u>ea</u>d','st<u>ea</u>k'], cue:'', l:79}, // L79, TM p.244 / PDF 269
   {p:'oa',  s:'/ō/', w:['c<u>oa</u>t'], cue:'two-letter /ō/ that we may not use at the end of English words', l:80}, // L80, TM p.248 / PDF 273
 ];
-// Which lesson she's on: a link ending in #lN sets it; without that, this default.
-// 80 = the last lesson in Foundations B.
-// To add a phonogram from a later book: add a card with its lesson number (l), then bump DEFAULT_LESSON if needed.
-const DEFAULT_LESSON = 80;
-const L = (() => { const m = /^#l(\d+)$/.exec(location.hash || ''); return m ? +m[1] : DEFAULT_LESSON; })();
-const lesson = c => c.l || 0;
-const learned = CARDS.filter(c => lesson(c) <= L);
-const NEW = learned.filter(c => lesson(c) >= L - 1).map(c => c.p);
-const upcoming = CARDS.filter(c => lesson(c) > L);
-const NEXT = upcoming.length ? upcoming.filter(c => lesson(c) === Math.min(...upcoming.map(lesson))).map(c => c.p) : [];
-CARDS.forEach(c => { if (NEW.includes(c.p)) c.tag = 'New · Lesson ' + c.l; else if (NEXT.includes(c.p)) c.tag = 'Next · Lesson ' + c.l; });
-const DECKS = [
-  {id:'all',    name:'All', pick:c => lesson(c) <= L},
-  {id:'review', name:'Review', pick:c => lesson(c) <= L && !NEW.includes(c.p)},
-  ...(NEW.length ? [{id:'new', name:'New: ' + NEW.join(', '), pick:c => NEW.includes(c.p)}] : []),
-  ...(NEXT.length ? [{id:'next', name:'Next: ' + NEXT.join(', '), pick:c => NEXT.includes(c.p)}] : []),
-  {id:'again',  name:'Practice pile', pick:c => pile.includes(c.p)},
-];
+const BOOKS = {
+  A: { name:'Foundations A', min:1, max:40, defaultLesson:20, cards:CARDS_A,
+       mom:'<b>For Mom:</b> these are the 26 phonograms from the Foundations A chart (the single letters plus qu). New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations A phonogram chart in the teacher’s manual (p. XIV). Use the lesson menu if they are on a different lesson. A link ending in #a20 also sets Foundations A, Lesson 20.' },
+  B: { name:'Foundations B', min:41, max:80, defaultLesson:80, cards:CARDS_B,
+       mom:'<b>For Mom:</b> the review cards are the 15 phonograms from Lessons 41 to 65 (Lesson 73 calls for 15 cards to practice). New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations B phonogram chart. Use the lesson menu if they are on a different lesson. A link ending in #b80 sets Foundations B, Lesson 80.' }
+};
+const WHO_DEFAULTS = { A:{level:'B', lesson:80}, B:{level:'A', lesson:20} };
 const MODES = [{id:'say', name:'Say the sounds'}, {id:'write', name:'Write it'}];
+
+const rawGet = k => { try { const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch(e){ return null; } };
+const rawSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const rawHas = k => { try { return localStorage.getItem(k) != null; } catch(e){ return false; } };
+const hasLegacy = ['deck','mode','pile'].some(k => rawHas('pc:' + k));
+const ns = (w, lv, k) => 'pc:' + w + ':' + lv + ':' + k;
+function getPref(w, lv, k, d){
+  const v = rawGet(ns(w, lv, k));
+  if (v != null) return v;
+  // Old un-namespaced keys were from the Foundations B-only page, used on A.'s iPad.
+  if (w === 'A' && lv === 'B'){ const old = rawGet('pc:' + k); if (old != null) return old; }
+  return d;
+}
+function setPref(w, lv, k, v){ rawSet(ns(w, lv, k), v); }
+function migrateLegacy(){
+  if (!hasLegacy) return;
+  // Copy once into the A. + Foundations B namespace. Never delete the old keys.
+  for (const k of ['deck','mode','pile']){
+    if (!rawHas(ns('A','B', k)) && rawHas('pc:' + k)) rawSet(ns('A','B', k), rawGet('pc:' + k));
+  }
+  if (!rawHas(ns('A','B','lesson'))) rawSet(ns('A','B','lesson'), 80);
+}
+migrateLegacy();
+
+function parseHash(){
+  const h = (location.hash || '').replace(/^#/, '');
+  let m;
+  if ((m = /^([ABab])(\d+)$/.exec(h))) return {level:m[1].toUpperCase(), lesson:+m[2]};
+  if ((m = /^l(\d+)$/.exec(h))) { const n = +m[1]; return n >= 41 ? {level:'B', lesson:n} : {lesson:n}; }
+  return {};
+}
+
+const hash = parseHash();
+let who, level, L;
+if (hash.level && BOOKS[hash.level]){
+  level = hash.level;
+  who = rawGet('pc:who') || (level === 'A' ? 'B' : 'A');
+  L = hash.lesson ?? getPref(who, level, 'lesson', BOOKS[level].defaultLesson);
+} else if (rawHas('pc:who') || rawHas('pc:level') || hasLegacy){
+  who = rawGet('pc:who') || 'A';
+  level = rawGet('pc:level') || (hasLegacy ? 'B' : WHO_DEFAULTS[who].level);
+  L = (hash.lesson != null) ? hash.lesson : getPref(who, level, 'lesson', BOOKS[level].defaultLesson);
+} else {
+  // Fresh device: Foundations A, Lesson 20, initials B.
+  who = 'B';
+  level = 'A';
+  L = (hash.lesson != null) ? hash.lesson : 20;
+}
+if (!BOOKS[level]) level = 'B';
+L = Math.max(BOOKS[level].min, Math.min(BOOKS[level].max, L || BOOKS[level].defaultLesson));
+rawSet('pc:who', who);
+rawSet('pc:level', level);
+setPref(who, level, 'lesson', L);
+
+let CARDS = BOOKS[level].cards;
+let deck, mode, pile, DECKS, NEW, NEXT;
+let order = [], at = 0, flipped = false, marks = {};
+
+const lessonOf = c => c.l || 0;
 const count = s => s.replace(/[\/]/g,'').split('-').length;
 
-const store = {
-  get(k, d){ try { const v = localStorage.getItem('pc:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem('pc:' + k, JSON.stringify(v)); } catch(e){} }
-};
-let deck = store.get('deck', 'all'); if (!DECKS.some(d => d.id === deck)) deck = 'all'; let mode = store.get('mode', 'say'), pile = store.get('pile', []);
-let order = [], at = 0, flipped = false, marks = {};
+function loadPrefs(){
+  CARDS = BOOKS[level].cards;
+  deck = getPref(who, level, 'deck', 'all');
+  mode = getPref(who, level, 'mode', 'say');
+  pile = getPref(who, level, 'pile', []);
+  rebuildMeta();
+  if (!DECKS.some(d => d.id === deck)) deck = 'all';
+}
+function rebuildMeta(){
+  CARDS.forEach(c => { delete c.tag; });
+  const learned = CARDS.filter(c => lessonOf(c) <= L);
+  NEW = learned.filter(c => lessonOf(c) >= L - 1 && lessonOf(c) > 0).map(c => c.p);
+  const upcoming = CARDS.filter(c => lessonOf(c) > L);
+  NEXT = upcoming.length ? upcoming.filter(c => lessonOf(c) === Math.min(...upcoming.map(lessonOf))).map(c => c.p) : [];
+  CARDS.forEach(c => { if (NEW.includes(c.p)) c.tag = 'New · Lesson ' + c.l; else if (NEXT.includes(c.p)) c.tag = 'Next · Lesson ' + c.l; });
+  DECKS = [
+    {id:'all',    name:'All', pick:c => lessonOf(c) <= L},
+    {id:'review', name:'Review', pick:c => lessonOf(c) <= L && !NEW.includes(c.p)},
+    ...(NEW.length ? [{id:'new', name:'New: ' + NEW.join(', '), pick:c => NEW.includes(c.p)}] : []),
+    ...(NEXT.length ? [{id:'next', name:'Next: ' + NEXT.join(', '), pick:c => NEXT.includes(c.p)}] : []),
+    {id:'again',  name:'Practice pile', pick:c => pile.includes(c.p)},
+  ];
+}
+function fillLessonSelect(){
+  const book = BOOKS[level];
+  const byL = {};
+  book.cards.forEach(c => { (byL[c.l] ??= []).push(c.p); });
+  const sel = document.getElementById('lessonSel');
+  sel.innerHTML = '';
+  for (let n = book.min; n <= book.max; n++){
+    const opt = document.createElement('option');
+    opt.value = n;
+    opt.textContent = byL[n] ? ('Lesson ' + n + ' · ' + byL[n].join(', ')) : ('Lesson ' + n);
+    sel.appendChild(opt);
+  }
+  sel.value = String(L);
+}
+function updateChrome(){
+  document.getElementById('who').value = who;
+  document.getElementById('level').value = level;
+  fillLessonSelect();
+  document.getElementById('momnote').innerHTML = BOOKS[level].mom;
+}
 
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function start(){
@@ -162,6 +305,43 @@ function start(){
   order = shuffle(CARDS.filter(d.pick)); at = 0; flipped = false; marks = {};
   draw();
 }
+function applyState(){
+  loadPrefs();
+  updateChrome();
+  start();
+}
+function setWho(next){
+  if (next === who) return;
+  rawSet('pc:' + who + ':lastLevel', level);
+  who = next;
+  rawSet('pc:who', who);
+  level = rawGet('pc:' + who + ':lastLevel') || WHO_DEFAULTS[who].level;
+  if (!BOOKS[level]) level = WHO_DEFAULTS[who].level;
+  rawSet('pc:level', level);
+  L = getPref(who, level, 'lesson', BOOKS[level].defaultLesson);
+  L = Math.max(BOOKS[level].min, Math.min(BOOKS[level].max, L));
+  setPref(who, level, 'lesson', L);
+  applyState();
+}
+function setLevel(next){
+  if (!BOOKS[next] || next === level) { document.getElementById('level').value = level; return; }
+  level = next;
+  rawSet('pc:level', level);
+  rawSet('pc:' + who + ':lastLevel', level);
+  L = getPref(who, level, 'lesson', BOOKS[level].defaultLesson);
+  L = Math.max(BOOKS[level].min, Math.min(BOOKS[level].max, L));
+  setPref(who, level, 'lesson', L);
+  applyState();
+}
+function setLesson(n){
+  const book = BOOKS[level];
+  L = Math.max(book.min, Math.min(book.max, +n));
+  setPref(who, level, 'lesson', L);
+  rebuildMeta();
+  if (!DECKS.some(d => d.id === deck)) deck = 'all';
+  start();
+}
+
 function chips(){
   document.getElementById('decks').innerHTML = DECKS.map(d => {
     const n = CARDS.filter(d.pick).length;
@@ -215,22 +395,25 @@ function mark(m){
   const c = order[at]; marks[c.p] = m;
   if (m === 'ag' && !pile.includes(c.p)) pile.push(c.p);
   if (m === 'ok' && deck === 'again') pile = pile.filter(x => x !== c.p);
-  store.set('pile', pile); at++; flipped = false; draw();
+  setPref(who, level, 'pile', pile); at++; flipped = false; draw();
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.deck){ deck = t.dataset.deck; store.set('deck', deck); start(); return; }
-  if (t.dataset.mode){ mode = t.dataset.mode; store.set('mode', mode); flipped = false; draw(); return; }
+  if (t.dataset.deck){ deck = t.dataset.deck; setPref(who, level, 'deck', deck); start(); return; }
+  if (t.dataset.mode){ mode = t.dataset.mode; setPref(who, level, 'mode', mode); flipped = false; draw(); return; }
   if (t.id === 'card'){ flipped = !flipped; draw(); document.getElementById('card')?.focus(); return; }
   if (t.id === 'ok') return mark('ok');
   if (t.id === 'ag') return mark('ag');
   if (t.id === 'restart') return start();
   if (t.id === 'redo'){ const ag = order.filter(c => marks[c.p] === 'ag'); order = shuffle(ag); at = 0; flipped = false; marks = {}; draw(); }
 });
+document.getElementById('who').addEventListener('change', e => setWho(e.target.value));
+document.getElementById('level').addEventListener('change', e => setLevel(e.target.value));
+document.getElementById('lessonSel').addEventListener('change', e => setLesson(e.target.value));
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea')) return;
+  if (e.target.closest('input,textarea,select')) return;
   if (e.key === ' ' && document.getElementById('card')){ e.preventDefault(); flipped = !flipped; draw(); }
 });
-document.getElementById('lesson').textContent = 'Foundations B · Lesson ' + L;
-start();
+rawSet('pc:' + who + ':lastLevel', level);
+applyState();
 </script>

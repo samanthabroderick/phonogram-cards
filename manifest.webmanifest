@@ -1,7 +1,7 @@
 {
   "name": "Phonogram Cards",
   "short_name": "Phonograms",
-  "description": "Phonogram flash cards for Foundations B.",
+  "description": "Phonogram flash cards for Foundations A and B.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
