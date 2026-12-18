@@ -104,6 +104,7 @@ h1 i{display:block;font-family:var(--phon)}
       <select id="level" class="sel" aria-label="Foundations level">
         <option value="A">Foundations A</option>
         <option value="B">Foundations B</option>
+        <option value="C">Foundations C</option>
       </select>
     </div>
     <div class="pick">
@@ -186,11 +187,46 @@ const CARDS_B = [
   {p:'ea',  s:'/ē-ĕ-ā/', w:['<u>ea</u>t','br<u>ea</u>d','st<u>ea</u>k'], cue:'', l:79}, // L79, TM p.244 / PDF 269
   {p:'oa',  s:'/ō/', w:['c<u>oa</u>t'], cue:'two-letter /ō/ that we may not use at the end of English words', l:80}, // L80, TM p.248 / PDF 273
 ];
+// Foundations C: sounds, order and example words from the Foundations C Teacher's Manual phonogram chart (printed pp. XIX-XX / PDF pp. 25-26).
+// Each sound string was checked against the lesson that introduces the phonogram ("This says …") and the official Logic of English phonogram chart.
+// Cues are the names the lessons use (or the assessment "What's That Phonogram?" wording). Lesson numbers from the Foundations C scope & sequence, checked against each "The Phonogram" lesson.
+const CARDS_C = [
+  {p:'ir',   s:'/er/', w:['b<u>ir</u>d'], cue:'the /er/ of bird', l:81},                                                // L81
+  {p:'ur',   s:'/er/', w:['h<u>ur</u>ts'], cue:'the /er/ of hurt', l:82},                                               // L82
+  {p:'ear',  s:'/er/', w:['<u>ear</u>ly'], cue:'the /er/ of search', l:83},                                             // L83
+  {p:'wor',  s:'/wer/', w:['<u>wor</u>m'], cue:'', l:85},                                                               // L85
+  {p:'wr',   s:'/r/', w:['<u>wr</u>ite'], cue:'two-letter /r/', l:87},                                                  // L87
+  {p:'oo',   s:'/ö-ü-ō/', w:['f<u>oo</u>d','t<u>oo</u>k','fl<u>oo</u>r'], cue:'', l:90},                                 // L90
+  {p:'kn',   s:'/n/', w:['<u>kn</u>ow'], cue:'two-letter /n/', l:94},                                                   // L94
+  {p:'es',   s:'/ĕz-z/', w:['wish<u>es</u>','tri<u>es</u>'], cue:'', l:94},                                             // L94
+  {p:'gn',   s:'/n/', w:['si<u>gn</u>'], cue:'two-letter /n/', l:95},                                                   // L95
+  {p:'bu',   s:'/b/', w:['<u>bu</u>y'], cue:'two-letter /b/', l:97},                                                    // L97
+  {p:'gu',   s:'/g-gw/', w:['<u>gu</u>ide','lan<u>gu</u>age'], cue:'', l:98},                                           // L98
+  {p:'dge',  s:'/j/', w:['e<u>dge</u>'], cue:'three-letter /j/', l:99},                                                 // L99
+  {p:'ph',   s:'/f/', w:['<u>ph</u>one'], cue:'two-letter /f/', l:100},                                                 // L100
+  {p:'ei',   s:'/ā-ē-ī/', w:['th<u>ei</u>r','prot<u>ei</u>n','f<u>ei</u>sty'], cue:'/ā-ē-ī/ that we may not use at the end of English words', l:102}, // L102
+  {p:'ey',   s:'/ā-ē/', w:['th<u>ey</u>','k<u>ey</u>'], cue:'/ā-ē/ that we may use at the end of English words', l:103}, // L103
+  {p:'eigh', s:'/ā-ī/', w:['<u>eigh</u>t','h<u>eigh</u>t'], cue:'four-letter /ā-ī/', l:104},                            // L104
+  {p:'cei',  s:'/sē/', w:['re<u>cei</u>ve'], cue:'', l:105},                                                            // L105
+  {p:'ew',   s:'/ö-ū/', w:['fl<u>ew</u>','f<u>ew</u>'], cue:'/ö-ū/ that we may use at the end of English words', l:107}, // L107
+  {p:'ui',   s:'/ö/', w:['fr<u>ui</u>t'], cue:'the /ö/ of fruit', l:108},                                               // L108
+  {p:'oe',   s:'/ō-ö/', w:['t<u>oe</u>','sh<u>oe</u>'], cue:'', l:110},                                                 // L110
+  {p:'ed',   s:'/ĕd-d-t/', w:['trad<u>ed</u>','pull<u>ed</u>','pick<u>ed</u>'], cue:'past tense ending', l:111},         // L111
+  {p:'aw',   s:'/ä/', w:['s<u>aw</u>'], cue:'two-letter /ä/ that we may use at the end of English words', l:112},        // L112
+  {p:'au',   s:'/ä/', w:['<u>au</u>thor'], cue:'two-letter /ä/ that we may not use at the end of English words', l:114}, // L114
+  {p:'augh', s:'/ä-ăf/', w:['t<u>augh</u>t','l<u>augh</u>'], cue:'', l:115},                                            // L115
+  {p:'ie',   s:'/ē/', w:['f<u>ie</u>ld'], cue:'the /ē/ of field', l:116},                                               // L116
+  {p:'ti',   s:'/sh/', w:['par<u>ti</u>al'], cue:'tall /sh/', l:118},                                                   // L118
+  {p:'si',   s:'/sh-zh/', w:['ses<u>si</u>on','divi<u>si</u>on'], cue:'', l:119},                                       // L119
+  {p:'ci',   s:'/sh/', w:['spa<u>ci</u>ous'], cue:'short /sh/', l:120},                                                 // L120
+];
 const BOOKS = {
   A: { name:'Foundations A', min:1, max:40, defaultLesson:20, cards:CARDS_A,
        mom:'<b>For Mom:</b> these are the 26 phonograms from the Foundations A chart (the single letters plus qu). New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations A phonogram chart in the teacher’s manual (p. XIV). Use the lesson menu if they are on a different lesson. A link ending in #a20 also sets Foundations A, Lesson 20.' },
   B: { name:'Foundations B', min:41, max:80, defaultLesson:80, cards:CARDS_B,
-       mom:'<b>For Mom:</b> the review cards are the 15 phonograms from Lessons 41 to 65 (Lesson 73 calls for 15 cards to practice). New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations B phonogram chart. Use the lesson menu if they are on a different lesson. A link ending in #b80 sets Foundations B, Lesson 80.' }
+       mom:'<b>For Mom:</b> the review cards are the 15 phonograms from Lessons 41 to 65 (Lesson 73 calls for 15 cards to practice). New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations B phonogram chart. Use the lesson menu if they are on a different lesson. A link ending in #b80 sets Foundations B, Lesson 80.' },
+  C: { name:'Foundations C', min:81, max:120, defaultLesson:81, cards:CARDS_C,
+       mom:'<b>For Mom:</b> these are the 28 phonograms taught in Foundations C, Lessons 81 to 120. New phonograms join the deck as they reach their lesson. Sounds and example words are from the Foundations C phonogram chart in the teacher’s manual (pp. XIX–XX). Use the lesson menu if they are on a different lesson; Lesson 120 shows all 28. A link ending in #c81 sets Foundations C, Lesson 81.' }
 };
 const WHO_DEFAULTS = { A:{level:'B', lesson:80}, B:{level:'A', lesson:20} };
 const MODES = [{id:'say', name:'Say the sounds'}, {id:'write', name:'Write it'}];
@@ -221,8 +257,8 @@ migrateLegacy();
 function parseHash(){
   const h = (location.hash || '').replace(/^#/, '');
   let m;
-  if ((m = /^([ABab])(\d+)$/.exec(h))) return {level:m[1].toUpperCase(), lesson:+m[2]};
-  if ((m = /^l(\d+)$/.exec(h))) { const n = +m[1]; return n >= 41 ? {level:'B', lesson:n} : {lesson:n}; }
+  if ((m = /^([ABCabc])(\d+)$/.exec(h))) return {level:m[1].toUpperCase(), lesson:+m[2]};
+  if ((m = /^l(\d+)$/.exec(h))) { const n = +m[1]; return n >= 81 ? {level:'C', lesson:n} : n >= 41 ? {level:'B', lesson:n} : {lesson:n}; }
   return {};
 }
 
